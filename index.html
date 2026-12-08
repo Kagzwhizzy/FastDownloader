@@ -37,12 +37,15 @@ table { width:100%; border-collapse: collapse; background:#fff; border-radius:16
 th, td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align:left; font-size: 15px; }
 th { background: #f0f2f8; }
 td.y { color:#15803d; font-weight:700; } td.n { color:#b91c1c; }
-.prices { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 20px; max-width: 760px; }
+.prices { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 20px; max-width: 1040px; }
 .price { background:#fff; border:2px solid var(--line); border-radius: 18px; padding: 26px; }
 .price.best { border-color: var(--a); box-shadow: 0 16px 40px rgba(124,58,237,.18); position:relative; }
 .price.best::before { content:"Best value"; position:absolute; top:-13px; left:24px; background: var(--a); color:#fff; font-size:12px; font-weight:700; padding: 3px 10px; border-radius: 99px; }
 .amount { font-size: 42px; font-weight: 800; margin: 6px 0; }
 .amount span { font-size: 16px; color: var(--muted); font-weight: 600; }
+.amount s { font-size: 20px; color: var(--muted); font-weight: 600; margin-right: 6px; }
+.promo { display:inline-block; background:#fef3c7; color:#92400e; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 99px; }
+.promo-bar { background: linear-gradient(135deg,#f59e0b,#ef4444); color:#fff; font-weight:700; padding: 12px 18px; border-radius: 14px; margin-bottom: 18px; max-width: 1040px; }
 .price ul { padding-left: 20px; color: var(--muted); font-size: 14.5px; }
 .paypal { display:block; text-align:center; background:#ffc439; color:#142c8e; font-weight:800; padding: 13px; border-radius: 99px; text-decoration:none; margin-top: 14px; }
 .usdt { background:#fff; border:1px dashed #c7cbe0; border-radius: 14px; padding: 16px 18px; margin-top: 20px; max-width: 760px; font-size: 14.5px; }
@@ -108,25 +111,33 @@ footer { padding: 50px 0 40px; color: var(--muted); font-size: 14px; text-align:
     <tr><td>Converter (MP4 / MP3 / phone)</td><td class="y">✓</td><td class="n">✗</td></tr>
     <tr><td>Subtitles: embed, burn in, auto-translate</td><td class="y">✓</td><td class="n">✗</td></tr>
     <tr><td>Phone remote, checksum check, auto-extract</td><td class="y">✓</td><td class="n">✗</td></tr>
-    <tr><td>Lifetime license</td><td><b>$12.49</b></td><td>about $25</td></tr>
+    <tr><td>Lifetime license, 1 PC</td><td><b>$12.49</b></td><td>about $25</td></tr>
+    <tr><td>Lifetime license, 3 PCs</td><td><b>$19.99</b></td><td>about $50–75</td></tr>
   </table>
 </section>
 
 <section id="buy" class="wrap">
   <h2>Pricing</h2>
   <p class="sub">Try everything free for 30 days. Then pick a plan – all updates included.</p>
+  <div class="promo-bar" id="promobar" hidden></div>
   <div class="prices">
     <div class="price">
       <b>1 year</b>
-      <div class="amount">$5.99 <span>/ year</span></div>
-      <ul><li>All features</li><li>All updates for 12 months</li><li>Use on your PCs</li></ul>
+      <div class="amount" id="amt-year">$5.99 <span>/ year</span></div>
+      <ul><li>All features</li><li>All updates for 12 months</li><li>1 PC</li></ul>
       <div class="ppbox" id="pp-year"></div>
     </div>
     <div class="price best">
       <b>Lifetime</b>
-      <div class="amount">$12.49 <span>once</span></div>
-      <ul><li>All features</li><li>All future updates, forever</li><li>Use on your PCs</li></ul>
+      <div class="amount" id="amt-life">$12.49 <span>once</span></div>
+      <ul><li>All features</li><li>All future updates, forever</li><li>1 PC</li></ul>
       <div class="ppbox" id="pp-life"></div>
+    </div>
+    <div class="price">
+      <b>Lifetime – 3 PCs</b>
+      <div class="amount" id="amt-family">$19.99 <span>once</span></div>
+      <ul><li>All features</li><li>All future updates, forever</li><li>Up to 3 PCs – home, laptop, family</li></ul>
+      <div class="ppbox" id="pp-family"></div>
     </div>
   </div>
   <div class="keybox" id="keybox" hidden>
@@ -143,7 +154,7 @@ footer { padding: 50px 0 40px; color: var(--muted); font-size: 14px; text-align:
   </div>
   <div class="usdt">
     <b>Pay with crypto (USDT)</b><br>
-    Send $5.99 or $12.49 in <b>USDT</b> on <b>BNB Smart Chain (BEP20)</b> or <b>Ethereum (ERC20)</b> to<br>
+    Send the plan price ($5.99, $12.49 or $19.99) in <b>USDT</b> on <b>BNB Smart Chain (BEP20)</b> or <b>Ethereum (ERC20)</b> to<br>
     <code>0x536dd935af551de218b7461d74ab12b42489363f</code><br>
     then email the transaction ID and your email address to <a href="mailto:saidmwas@gmail.com?subject=FastDownloader%20license%20(USDT)">saidmwas@gmail.com</a>
     – your key is emailed to you within 24 hours.
@@ -206,6 +217,21 @@ function buttons(plan, el) {
 }
 buttons("year", "pp-year");
 buttons("life", "pp-life");
+buttons("family", "pp-family");
+fetch(SHOP + "/api/prices").then(r => r.json()).then(P => {
+  const per = { year: "/ year", life: "once", family: "once" };
+  for (const k in P) {
+    const el = $("amt-" + k); if (!el) continue;
+    const p = P[k];
+    el.innerHTML = (p.promo_until ? "<s>$" + p.regular + "</s>" : "") + "$" + p.usd + " <span>" + per[k] + "</span>";
+    if (p.promo_until) {
+      const d = new Date(p.promo_until + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "long" });
+      el.insertAdjacentHTML("afterend", "<span class=\"promo\">Launch offer – until " + d + "</span>");
+      $("promobar").textContent = "🚀 Launch offer: Lifetime license $" + p.usd + " instead of $" + p.regular + " – until " + d + " only!";
+      $("promobar").hidden = false;
+    }
+  }
+}).catch(() => {});
 $("copykey").onclick = () => { navigator.clipboard.writeText($("keytext").value); $("copykey").textContent = "Copied ✓"; };
 $("lostbtn").onclick = async () => {
   const id = $("lostid").value.trim();
