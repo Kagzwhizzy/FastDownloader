@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FastDownloader – fast download manager for Windows (files, YouTube, torrents)</title>
+<meta name="description" content="Download files up to 8x faster, save YouTube and 1800+ video sites in 4K/1080p/MP3, torrents, site grabber, scheduler and converter. 30-day free trial. $12.49 lifetime.">
+<link rel="icon" href="img/icon.png">
+<style>
+:root { --a:#7c3aed; --b:#2563eb; --text:#151826; --muted:#5f667a; --line:#e4e7f0; --bg:#f6f7fb; --card:#fff; }
+* { box-sizing: border-box; }
+body { margin:0; font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--text); background: var(--bg); }
+a { color: var(--b); }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 22px; }
+nav { display:flex; align-items:center; justify-content:space-between; padding: 16px 0; }
+.logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:20px; color:var(--text); text-decoration:none; }
+.logo img { width:34px; height:34px; border-radius:9px; }
+nav .links a { margin-left: 22px; color: var(--muted); text-decoration:none; font-weight:600; font-size:15px; }
+.hero { background: linear-gradient(135deg, #1e1b4b, #312e81 45%, #1d4ed8); color:#fff; padding: 64px 0 80px; }
+.hero h1 { font-size: 46px; line-height:1.12; margin: 0 0 16px; letter-spacing:-.5px; }
+.hero p { font-size: 19px; opacity:.9; max-width: 620px; margin: 0 0 28px; }
+.btn { display:inline-block; padding: 14px 26px; border-radius: 12px; font-weight:700; text-decoration:none; font-size:16px; }
+.btn.main { background: linear-gradient(135deg, var(--a), var(--b)); color:#fff; box-shadow: 0 10px 30px rgba(37,99,235,.45); }
+.btn.light { background: rgba(255,255,255,.14); color:#fff; margin-left: 10px; }
+.small { font-size: 13.5px; opacity: .8; margin-top: 12px; }
+.shot { margin-top: -50px; }
+.shot img { width:100%; border-radius: 14px; box-shadow: 0 30px 70px rgba(15,23,42,.28); border:1px solid var(--line); background:#fff; }
+section { padding: 64px 0 10px; }
+h2 { font-size: 32px; margin: 0 0 10px; letter-spacing:-.3px; }
+.sub { color: var(--muted); margin: 0 0 32px; font-size: 17px; }
+.grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+.card { background: var(--card); border:1px solid var(--line); border-radius: 16px; padding: 20px; }
+.card h3 { margin: 6px 0 6px; font-size: 17px; }
+.card p { margin:0; color: var(--muted); font-size: 14.5px; }
+.ic { font-size: 26px; }
+table { width:100%; border-collapse: collapse; background:#fff; border-radius:16px; overflow:hidden; border:1px solid var(--line); }
+th, td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align:left; font-size: 15px; }
+th { background: #f0f2f8; }
+td.y { color:#15803d; font-weight:700; } td.n { color:#b91c1c; }
+.prices { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 20px; max-width: 760px; }
+.price { background:#fff; border:2px solid var(--line); border-radius: 18px; padding: 26px; }
+.price.best { border-color: var(--a); box-shadow: 0 16px 40px rgba(124,58,237,.18); position:relative; }
+.price.best::before { content:"Best value"; position:absolute; top:-13px; left:24px; background: var(--a); color:#fff; font-size:12px; font-weight:700; padding: 3px 10px; border-radius: 99px; }
+.amount { font-size: 42px; font-weight: 800; margin: 6px 0; }
+.amount span { font-size: 16px; color: var(--muted); font-weight: 600; }
+.price ul { padding-left: 20px; color: var(--muted); font-size: 14.5px; }
+.paypal { display:block; text-align:center; background:#ffc439; color:#142c8e; font-weight:800; padding: 13px; border-radius: 99px; text-decoration:none; margin-top: 14px; }
+.usdt { background:#fff; border:1px dashed #c7cbe0; border-radius: 14px; padding: 16px 18px; margin-top: 20px; max-width: 760px; font-size: 14.5px; }
+code { background:#eef0f8; padding: 2px 6px; border-radius: 6px; font-size: 13.5px; word-break: break-all; }
+.steps li { margin-bottom: 8px; }
+footer { padding: 50px 0 40px; color: var(--muted); font-size: 14px; text-align:center; }
+@media (max-width: 700px) { .hero h1 { font-size: 34px; } nav .links { display:none; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#" style="color:#fff"><img src="img/icon.png" alt="">FastDownloader</a>
+      <div class="links"><a href="#features" style="color:#e0e7ff">Features</a><a href="#buy" style="color:#e0e7ff">Pricing</a><a href="#extension" style="color:#e0e7ff">Browser</a></div>
+    </nav>
+    <h1>Download everything.<br>Faster.</h1>
+    <p>Files up to 8× faster with smart multi-connection downloads. YouTube and 1,800+ video sites in 4K, 1080p or MP3. Torrents, whole websites, playlists – one app.</p>
+    <a class="btn main" href="https://github.com/Kagzwhizzy/FastDownloader/releases/latest">⬇ Download free trial</a>
+    <a class="btn light" href="#buy">Buy – $12.49 lifetime</a>
+    <div class="small">Windows 10 / 11 · 30 days free, all features · No account needed</div>
+  </div>
+</header>
+
+<div class="wrap shot"><img src="img/main.png" alt="FastDownloader main window"></div>
+
+<section id="features" class="wrap">
+  <h2>Everything a download manager should do</h2>
+  <p class="sub">…plus the things others can't: torrents, a converter and subtitles in any language.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">⚡</div><h3>Up to 8× faster</h3><p>Every file is split into up to 32 parts downloaded at once. When a part finishes, its connection helps the slowest one – so the end never crawls.</p></div>
+    <div class="card"><div class="ic">⏯</div><h3>Pause & resume</h3><p>Lost internet, closed the laptop, link expired? Continue exactly where it stopped. Refresh an expired link without starting again.</p></div>
+    <div class="card"><div class="ic">🎬</div><h3>YouTube & 1,800+ sites</h3><p>4K, 1080p, 720p or MP3. Whole playlists and channels. TikTok, Facebook, Instagram, X, Dailymotion, TED, SoundCloud and more.</p></div>
+    <div class="card"><div class="ic">🔎</div><h3>Video finder</h3><p>The browser button finds hidden videos on any site (HLS / DASH streams) and lists them for you to download.</p></div>
+    <div class="card"><div class="ic">💬</div><h3>Subtitles</h3><p>Save subtitles as .srt, put them inside the video, or burn them into the picture – including YouTube's auto-translations.</p></div>
+    <div class="card"><div class="ic">🧲</div><h3>Torrents & magnets</h3><p>Open magnet links and .torrent files right in the same app. No extra torrent program needed.</p></div>
+    <div class="card"><div class="ic">🗓</div><h3>Queues & scheduler</h3><p>Download at night on cheaper bundles, stop in the morning, shut the PC down when done. Several queues, each with its own times.</p></div>
+    <div class="card"><div class="ic">🕸</div><h3>Site Grabber</h3><p>Download every picture, video, PDF or MP3 from a website – or a numbered series (img001…img500) in one go.</p></div>
+    <div class="card"><div class="ic">🎞</div><h3>Converter</h3><p>MP4 ↔ MP3, smaller files, 720p/480p for phones, GIFs – built in.</p></div>
+    <div class="card"><div class="ic">🛡</div><h3>Safe</h3><p>Automatic virus scan with Windows Defender, checksum check (MD5/SHA-256), auto-extract ZIP/RAR/7z.</p></div>
+    <div class="card"><div class="ic">📱</div><h3>Phone remote</h3><p>Scan a QR code and send links from your phone – your PC downloads them.</p></div>
+    <div class="card"><div class="ic">🌐</div><h3>All browsers</h3><p>Chrome, Edge, Brave, Opera and Firefox. Catches downloads automatically, by the file types you choose.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Half the price of the big names</h2>
+  <p class="sub">Same everyday features, more extras, and a fair price.</p>
+  <table>
+    <tr><th></th><th>FastDownloader</th><th>Typical paid download manager</th></tr>
+    <tr><td>Multi-part fast downloads, resume, scheduler, queues</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td>Browser integration + video button</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td>YouTube playlists & whole channels, 4K/8K</td><td class="y">✓</td><td class="n">limited</td></tr>
+    <tr><td>Torrents & magnet links</td><td class="y">✓</td><td class="n">✗</td></tr>
+    <tr><td>Converter (MP4 / MP3 / phone)</td><td class="y">✓</td><td class="n">✗</td></tr>
+    <tr><td>Subtitles: embed, burn in, auto-translate</td><td class="y">✓</td><td class="n">✗</td></tr>
+    <tr><td>Phone remote, checksum check, auto-extract</td><td class="y">✓</td><td class="n">✗</td></tr>
+    <tr><td>Lifetime license</td><td><b>$12.49</b></td><td>about $25</td></tr>
+  </table>
+</section>
+
+<section id="buy" class="wrap">
+  <h2>Pricing</h2>
+  <p class="sub">Try everything free for 30 days. Then pick a plan – all updates included.</p>
+  <div class="prices">
+    <div class="price">
+      <b>1 year</b>
+      <div class="amount">$5.99 <span>/ year</span></div>
+      <ul><li>All features</li><li>All updates for 12 months</li><li>Use on your PCs</li></ul>
+      <a class="paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=saidimwangi054%40gmail.com&item_name=FastDownloader+Pro+-+1+year&amount=5.99&currency_code=USD&no_shipping=1">Buy with PayPal / card</a>
+    </div>
+    <div class="price best">
+      <b>Lifetime</b>
+      <div class="amount">$12.49 <span>once</span></div>
+      <ul><li>All features</li><li>All future updates, forever</li><li>Use on your PCs</li></ul>
+      <a class="paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=saidimwangi054%40gmail.com&item_name=FastDownloader+Pro+-+Lifetime&amount=12.49&currency_code=USD&no_shipping=1">Buy with PayPal / card</a>
+    </div>
+  </div>
+  <div class="usdt">
+    <b>Pay with crypto (USDT)</b><br>
+    Send $5.99 or $12.49 in <b>USDT</b> on <b>BNB Smart Chain (BEP20)</b> or <b>Ethereum (ERC20)</b> to<br>
+    <code>0x536dd935af551de218b7461d74ab12b42489363f</code><br>
+    then email the transaction ID and your email address to <a href="mailto:saidimwangi054@gmail.com?subject=FastDownloader%20license%20(USDT)">saidimwangi054@gmail.com</a>.
+  </div>
+  <p class="sub" style="margin-top:20px">After paying, your <b>license key</b> is emailed to you (usually within a few hours, at most 24).
+    In FastDownloader click <b>Help → Register</b>, paste the key – done.</p>
+</section>
+
+<section id="extension" class="wrap">
+  <h2>Add the browser button</h2>
+  <ol class="steps">
+    <li>Install FastDownloader and keep it running (it sits in the tray).</li>
+    <li><b>Chrome / Edge / Brave / Opera:</b> open <code>chrome://extensions</code> (or <code>edge://</code>, <code>brave://</code>, <code>opera://</code>), turn on <b>Developer mode</b>, click <b>Load unpacked</b> and choose the <b>Browser Extension</b> folder inside the FastDownloader folder (Start menu → FastDownloader → Browser Extension folder).</li>
+    <li><b>Firefox:</b> open <code>about:debugging#/runtime/this-firefox</code> → Load Temporary Add-on → choose the zip in <b>Browser Extension (Firefox)</b>.</li>
+    <li>Pin the FastDownloader icon. Play any video and click the <b>Download</b> button on it.</li>
+  </ol>
+</section>
+
+<section class="wrap">
+  <h2>Questions</h2>
+  <p><b>Is the trial limited?</b> No – every feature works for 30 days.</p>
+  <p><b>Can it download Netflix / Disney+ / Prime?</b> No. Those are copy-protected (DRM) and downloading them is not allowed.</p>
+  <p><b>Windows says “unknown publisher”.</b> Click <i>More info → Run anyway</i>. FastDownloader is safe; signed builds are coming.</p>
+  <p><b>Lost my key?</b> Email us with your payment email and we'll send it again.</p>
+</section>
+
+<footer>© 2026 FastDownloader · <a href="https://github.com/Kagzwhizzy/FastDownloader/releases/latest">Download</a> · <a href="mailto:saidimwangi054@gmail.com">Contact</a></footer>
+</body>
+</html>
