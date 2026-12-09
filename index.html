@@ -194,6 +194,8 @@ function showKey(r) {
   $("paymsg").hidden = true;
   $("keytext").value = r.key;
   $("keybox").hidden = false;
+  if (r.emailed && !$("mailnote")) $("keytext").insertAdjacentHTML("beforebegin",
+    '<p id="mailnote" style="margin:6px 0">📧 We also emailed this key to you (check Spam if you don\'t see it).</p>');
   $("keybox").scrollIntoView({ behavior: "smooth", block: "center" });
   try { localStorage.setItem("fdl_key", r.key); } catch (e) {}
 }
