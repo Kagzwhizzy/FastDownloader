@@ -53,6 +53,9 @@ td.y { color:#15803d; font-weight:700; } td.n { color:#b91c1c; }
 .mpesa { margin-top: 10px; }
 .mpesa button { width: 100%; border: 0; border-radius: 999px; padding: 11px 14px; font-size: 15px; cursor: pointer; color: #fff; background: #1aa34a; }
 .mpesa button:hover { background: #158a3e; }
+.mpesa .mpbtn { margin-bottom: 8px; }
+.mpesa .card { background: #222634; }
+.mpesa .card:hover { background: #000; }
 .mpesa button:disabled { opacity: .7; cursor: wait; }
 .mpform input { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #c7cbe0; border-radius: 10px; font-size: 15px; margin-bottom: 8px; }
 .usdt { background:#fff; border:1px dashed #c7cbe0; border-radius: 14px; padding: 16px 18px; margin-top: 20px; max-width: 760px; font-size: 14.5px; }
@@ -153,14 +156,14 @@ footer { padding: 50px 0 40px; color: var(--muted); font-size: 14px; text-align:
     <button id="copykey">Copy key</button>
     <p>In BlitzGet click <b>Help → Register / Buy</b>, paste the key and click <b>Register</b> (needs internet once).<br>
       The key works on 1 PC (3 PCs with the 3-PC plan). New PC? On the old one click <b>Help → License → Remove from this PC</b>, then register on the new one.<br>
-      Save this key somewhere safe. Lost it? Enter your PayPal transaction ID or M-Pesa order number below to get it again.</p>
+      Save this key somewhere safe. Lost it? Enter your PayPal transaction ID or your M-Pesa / card order number below to get it again.</p>
   </div>
   <div class="msg" id="paymsg" hidden></div>
   <div class="usdt">
-    <b>Lost your key?</b> Enter the transaction ID from your PayPal receipt, or your M-Pesa order number (starts with BG):
+    <b>Lost your key?</b> Enter the transaction ID from your PayPal receipt, or your M-Pesa / card order number (starts with BG):
     <div class="row"><input id="lostid" placeholder="e.g. 8AB12345CD678901E or BG…"><button id="lostbtn">Get my key</button></div>
   </div>
-  <p class="sub" style="margin-top:20px">Pay with <span class="mp-only" hidden>M-Pesa, </span>PayPal or a card and your <b>license key appears on this page at once</b>.
+  <p class="sub" style="margin-top:20px">Pay with <span class="mp-only" hidden>M-Pesa, a card or </span>PayPal and your <b>license key appears on this page at once</b>.
     In BlitzGet click <b>Help → Register</b>, paste the key – done.</p>
 </section>
 
@@ -183,7 +186,7 @@ footer { padding: 50px 0 40px; color: var(--muted); font-size: 14px; text-align:
 </section>
 
 <footer>© 2026 BlitzGet · <a href="https://github.com/Kagzwhizzy/FastDownloader/releases/latest">Download</a> · <a href="mailto:saidmwas@gmail.com">Contact</a></footer>
-<script src="https://www.paypal.com/sdk/js?client-id=BAAWshIVzzB2i1cSZt456Je7yhgk516eQRXl-TkJQ0Edd4NV2zAyXPCS2S0HMuftsnX0b1FuUg9AN6eo1g&currency=USD&components=buttons&enable-funding=card"></script>
+<script src="https://www.paypal.com/sdk/js?client-id=BAAWshIVzzB2i1cSZt456Je7yhgk516eQRXl-TkJQ0Edd4NV2zAyXPCS2S0HMuftsnX0b1FuUg9AN6eo1g&currency=USD&components=buttons&disable-funding=card,credit,paylater"></script>
 <script>
 const SHOP = location.hostname.endsWith("blitzget.com") ? "" : "https://fastdownloader-shop.isa-ponsor-earch.workers.dev";
 const $ = id => document.getElementById(id);
@@ -223,16 +226,24 @@ buttons("family", "pp-family");
 function mpesaBox(plan, kes) {
   const box = document.createElement("div");
   box.className = "mpesa";
-  box.innerHTML = '<button class="mpbtn">Pay with <b>M-Pesa</b> · KSh ' + kes.toLocaleString() + '</button>' +
+  const ksh = "KSh " + kes.toLocaleString();
+  box.innerHTML = '<button class="mpbtn" data-m="mpesa">Pay with <b>M-Pesa</b> · ' + ksh + '</button>' +
+    '<button class="mpbtn card" data-m="card">Pay by <b>card</b> · ' + ksh + '</button>' +
     '<div class="mpform" hidden><input type="email" placeholder="Your email (key + receipt)" autocomplete="email">' +
-    '<button class="mpgo">Continue to M-Pesa</button></div>';
-  $("pp-" + plan).insertAdjacentElement("afterend", box);
-  const [btn, form, input, go] = ["mpbtn", "mpform", "input", "mpgo"].map(c => box.querySelector(c === "input" ? c : "." + c));
-  btn.onclick = () => { btn.hidden = true; form.hidden = false; input.focus(); };
+    '<button class="mpgo">Continue</button></div>';
+  $("pp-" + plan).insertAdjacentElement("beforebegin", box);
+  const form = box.querySelector(".mpform"), input = box.querySelector("input"), go = box.querySelector(".mpgo");
+  let method = "mpesa";
+  const label = () => method === "card" ? "Continue to card payment" : "Continue to M-Pesa";
+  box.querySelectorAll(".mpbtn").forEach(b => b.onclick = () => {
+    method = b.dataset.m;
+    box.querySelectorAll(".mpbtn").forEach(x => x.hidden = true);
+    form.hidden = false; go.textContent = label(); input.focus();
+  });
   const start = async () => {
-    go.disabled = true; go.textContent = "Opening M-Pesa…";
-    try { const r = await post("/api/mpesa", { plan, email: input.value.trim() }); location.href = r.url; }
-    catch (e) { showErr(e.message); go.disabled = false; go.textContent = "Continue to M-Pesa"; }
+    go.disabled = true; go.textContent = "Opening…";
+    try { const r = await post("/api/mpesa", { plan, method, email: input.value.trim() }); location.href = r.url; }
+    catch (e) { showErr(e.message); go.disabled = false; go.textContent = label(); }
   };
   go.onclick = start;
   input.onkeydown = e => { if (e.key === "Enter") start(); };
@@ -245,12 +256,12 @@ async function fetchKey(id, quiet) {
 }
 const backRef = new URLSearchParams(location.search).get("ps");
 if (backRef) {
-  showErr("Checking your M-Pesa payment…");
+  showErr("Checking your payment…");
   (async () => {
     for (let i = 0; i < 6; i++) {         // M-Pesa can take a few seconds to confirm
       try { await fetchKey(backRef); history.replaceState(null, "", location.pathname + "#buy"); return; }
       catch (e) { if (!/not completed/.test(e.message) || i === 5) {
-        showErr("We could not confirm the M-Pesa payment yet (" + e.message + "). If you paid, enter " + backRef +
+        showErr("We could not confirm the payment yet (" + e.message + "). If you paid, enter " + backRef +
                 " in 'Lost your key?' below in a minute, or email us."); return; } }
       await new Promise(r => setTimeout(r, 4000));
     }
