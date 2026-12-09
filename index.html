@@ -50,6 +50,11 @@ td.y { color:#15803d; font-weight:700; } td.n { color:#b91c1c; }
 .promo-bar { background: linear-gradient(135deg,#f59e0b,#ef4444); color:#fff; font-weight:700; padding: 12px 18px; border-radius: 14px; margin-bottom: 18px; max-width: 1040px; }
 .price ul { padding-left: 20px; color: var(--muted); font-size: 14.5px; }
 .paypal { display:block; text-align:center; background:#ffc439; color:#142c8e; font-weight:800; padding: 13px; border-radius: 99px; text-decoration:none; margin-top: 14px; }
+.mpesa { margin-top: 10px; }
+.mpesa button { width: 100%; border: 0; border-radius: 999px; padding: 11px 14px; font-size: 15px; cursor: pointer; color: #fff; background: #1aa34a; }
+.mpesa button:hover { background: #158a3e; }
+.mpesa button:disabled { opacity: .7; cursor: wait; }
+.mpform input { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #c7cbe0; border-radius: 10px; font-size: 15px; margin-bottom: 8px; }
 .usdt { background:#fff; border:1px dashed #c7cbe0; border-radius: 14px; padding: 16px 18px; margin-top: 20px; max-width: 760px; font-size: 14.5px; }
 code { background:#eef0f8; padding: 2px 6px; border-radius: 6px; font-size: 13.5px; word-break: break-all; }
 .steps li { margin-bottom: 8px; }
@@ -148,14 +153,14 @@ footer { padding: 50px 0 40px; color: var(--muted); font-size: 14px; text-align:
     <button id="copykey">Copy key</button>
     <p>In BlitzGet click <b>Help → Register / Buy</b>, paste the key and click <b>Register</b> (needs internet once).<br>
       The key works on 1 PC (3 PCs with the 3-PC plan). New PC? On the old one click <b>Help → License → Remove from this PC</b>, then register on the new one.<br>
-      Save this key somewhere safe. Lost it? Enter your PayPal transaction ID below to get it again.</p>
+      Save this key somewhere safe. Lost it? Enter your PayPal transaction ID or M-Pesa order number below to get it again.</p>
   </div>
   <div class="msg" id="paymsg" hidden></div>
   <div class="usdt">
-    <b>Lost your key?</b> Enter the transaction ID from your PayPal receipt:
-    <div class="row"><input id="lostid" placeholder="e.g. 8AB12345CD678901E"><button id="lostbtn">Get my key</button></div>
+    <b>Lost your key?</b> Enter the transaction ID from your PayPal receipt, or your M-Pesa order number (starts with BG):
+    <div class="row"><input id="lostid" placeholder="e.g. 8AB12345CD678901E or BG…"><button id="lostbtn">Get my key</button></div>
   </div>
-  <p class="sub" style="margin-top:20px">Pay with PayPal or a card and your <b>license key appears on this page at once</b>.
+  <p class="sub" style="margin-top:20px">Pay with <span class="mp-only" hidden>M-Pesa, </span>PayPal or a card and your <b>license key appears on this page at once</b>.
     In BlitzGet click <b>Help → Register</b>, paste the key – done.</p>
 </section>
 
@@ -214,11 +219,50 @@ function buttons(plan, el) {
 buttons("year", "pp-year");
 buttons("life", "pp-life");
 buttons("family", "pp-family");
+// ---- M-Pesa (Paystack): button per plan -> email -> Paystack M-Pesa page -> back here with ?ps=BG... ----
+function mpesaBox(plan, kes) {
+  const box = document.createElement("div");
+  box.className = "mpesa";
+  box.innerHTML = '<button class="mpbtn">Pay with <b>M-Pesa</b> · KSh ' + kes.toLocaleString() + '</button>' +
+    '<div class="mpform" hidden><input type="email" placeholder="Your email (key + receipt)" autocomplete="email">' +
+    '<button class="mpgo">Continue to M-Pesa</button></div>';
+  $("pp-" + plan).insertAdjacentElement("afterend", box);
+  const [btn, form, input, go] = ["mpbtn", "mpform", "input", "mpgo"].map(c => box.querySelector(c === "input" ? c : "." + c));
+  btn.onclick = () => { btn.hidden = true; form.hidden = false; input.focus(); };
+  const start = async () => {
+    go.disabled = true; go.textContent = "Opening M-Pesa…";
+    try { const r = await post("/api/mpesa", { plan, email: input.value.trim() }); location.href = r.url; }
+    catch (e) { showErr(e.message); go.disabled = false; go.textContent = "Continue to M-Pesa"; }
+  };
+  go.onclick = start;
+  input.onkeydown = e => { if (e.key === "Enter") start(); };
+}
+async function fetchKey(id, quiet) {
+  const r = await fetch(SHOP + "/api/key?id=" + encodeURIComponent(id));
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error);
+  showKey(j);
+}
+const backRef = new URLSearchParams(location.search).get("ps");
+if (backRef) {
+  showErr("Checking your M-Pesa payment…");
+  (async () => {
+    for (let i = 0; i < 6; i++) {         // M-Pesa can take a few seconds to confirm
+      try { await fetchKey(backRef); history.replaceState(null, "", location.pathname + "#buy"); return; }
+      catch (e) { if (!/not completed/.test(e.message) || i === 5) {
+        showErr("We could not confirm the M-Pesa payment yet (" + e.message + "). If you paid, enter " + backRef +
+                " in 'Lost your key?' below in a minute, or email us."); return; } }
+      await new Promise(r => setTimeout(r, 4000));
+    }
+  })();
+}
 fetch(SHOP + "/api/prices").then(r => r.json()).then(P => {
   const per = { year: "/ year", life: "once", family: "once" };
+  if (P._mpesa) document.querySelectorAll(".mp-only").forEach(e => e.hidden = false);
   for (const k in P) {
     const el = $("amt-" + k); if (!el) continue;
     const p = P[k];
+    if (P._mpesa && p.kes) mpesaBox(k, p.kes);
     el.innerHTML = (p.promo_until ? "<s>$" + p.regular + "</s>" : "") + "$" + p.usd + " <span>" + per[k] + "</span>";
     if (p.promo_until) {
       const d = new Date(p.promo_until + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "long" });
@@ -232,12 +276,7 @@ $("copykey").onclick = () => { navigator.clipboard.writeText($("keytext").value)
 $("lostbtn").onclick = async () => {
   const id = $("lostid").value.trim();
   if (!id) return;
-  try {
-    const r = await fetch(SHOP + "/api/key?id=" + encodeURIComponent(id));
-    const j = await r.json();
-    if (!r.ok) throw new Error(j.error);
-    showKey(j);
-  } catch (e) { showErr("No key found for that ID (" + e.message + "). Check the ID, or email us."); }
+  try { await fetchKey(id); } catch (e) { showErr("No key found for that ID (" + e.message + "). Check the ID, or email us."); }
 };
 </script>
 </body>
