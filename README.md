@@ -1,4 +1,4 @@
-# FastDownloader
+# BlitzGet
 
 Fast download manager for Windows: files up to 8× faster, YouTube and 1,800+ video sites (4K / 1080p / MP3),
 playlists, subtitles, torrents, site grabber, queues & scheduler, converter.
