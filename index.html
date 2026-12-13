@@ -83,9 +83,10 @@ footer { padding: 50px 0 40px; color: var(--muted); font-size: 14px; text-align:
     </nav>
     <h1>Download everything.<br>Faster.</h1>
     <p>Files up to 8× faster with smart multi-connection downloads. YouTube and 1,800+ video sites in 4K, 1080p or MP3. Torrents, whole websites, playlists – one app.</p>
-    <a class="btn main" href="https://github.com/Kagzwhizzy/FastDownloader/releases/latest">⬇ Download free trial</a>
+    <a class="btn main" href="/download">⬇ Download free trial</a>
     <a class="btn light" href="#buy">Buy – KSh 1,500 lifetime</a>
     <div class="small">Windows 10 / 11 · 30 days free, all features · No account needed</div>
+    <div class="small" style="margin-top:6px">New in <b>version 2.2.0</b>: the browser button now catches movies and videos on embedded players (hidden HLS streams), even when the site hides the video behind fake images – like IDM does. <a href="/download/portable" style="color:#e0e7ff">Portable zip</a></div>
   </div>
 </header>
 
@@ -186,7 +187,7 @@ footer { padding: 50px 0 40px; color: var(--muted); font-size: 14px; text-align:
   <p><b>Lost my key?</b> Enter your order number (starts with BG) in “Lost your key?” above, or email <a href="mailto:hello@blitzget.com">hello@blitzget.com</a> with your payment email and we'll send it again.</p>
 </section>
 
-<footer>© 2026 BlitzGet · <a href="https://github.com/Kagzwhizzy/FastDownloader/releases/latest">Download</a> · <a href="mailto:hello@blitzget.com">hello@blitzget.com</a> · <a href="/privacy">Privacy</a></footer>
+<footer>© 2026 BlitzGet · <a href="/download">Download v2.2.0</a> · <a href="mailto:hello@blitzget.com">hello@blitzget.com</a> · <a href="/privacy">Privacy</a></footer>
 <script>
 const SHOP = location.hostname.endsWith("blitzget.com") ? "" : "https://fastdownloader-shop.isa-ponsor-earch.workers.dev";
 const $ = id => document.getElementById(id);
@@ -221,6 +222,9 @@ function mpesaBox(plan, kes) {
   const label = () => method === "card" ? "Continue to card payment" : "Continue to M-Pesa";
   box.querySelectorAll(".mpbtn").forEach(b => b.onclick = () => {
     method = b.dataset.m;
+    // counted for the sales funnel (no personal data)
+    fetch(SHOP + "/api/ev", { method: "POST", keepalive: true, headers: { "content-type": "application/json" },
+                              body: JSON.stringify({ t: "buy_click", plan: plan + " " + method }) }).catch(() => {});
     box.querySelectorAll(".mpbtn").forEach(x => x.hidden = true);
     form.hidden = false; go.textContent = label(); input.focus();
   });
@@ -263,8 +267,11 @@ fetch(SHOP + "/api/prices").then(r => r.json()).then(P => {
                    "<small class=\"usd\">about $" + (p.kes / 129).toFixed(2) + "</small>";
     if (p.promo_until) {
       const d = new Date(p.promo_until + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "long" });
-      el.insertAdjacentHTML("afterend", "<span class=\"promo\">Launch offer – until " + d + "</span>");
-      $("promobar").textContent = "🚀 Launch offer: Lifetime license $" + p.usd + " instead of $" + p.regular + " – until " + d + " only!";
+      const was = p.regular_kes && p.regular_kes > p.kes ? " <s>KSh " + p.regular_kes.toLocaleString() + "</s>" : "";
+      el.insertAdjacentHTML("afterend", "<span class=\"promo\">Offer" + was + " – until " + d + "</span>");
+      const names = { year: "1-year license", life: "Lifetime license", family: "3-PC lifetime license" };
+      $("promobar").textContent = "🚀 Offer: " + names[k] + " KSh " + p.kes.toLocaleString() +
+        (p.regular_kes > p.kes ? " instead of KSh " + p.regular_kes.toLocaleString() : "") + " – until " + d + " only!";
       $("promobar").hidden = false;
     }
   }

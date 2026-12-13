@@ -30,6 +30,9 @@ We only handle what is needed to sell and activate a license.</p>
   <li><b>Cookies for the file you download</b> – so that downloads which need you to be signed in keep working,
     the extension passes the cookies for <i>that download link only</i> to the app on your PC. They are used for
     that one download and are not stored or sent anywhere else.</li>
+  <li><b>Video finder</b> – to find videos on a page, the extension looks at the start of the files a video
+    player loads, only to see whether one is a video playlist (HLS / DASH). Only playlist links are kept, in your
+    browser, until you leave the page; nothing else from the page is read or kept.</li>
   <li><b>Settings</b> – your extension settings (for example “Catch browser downloads”) are stored in your browser.</li>
   <li>The extension sends <b>nothing</b> to us or to any third party. No analytics, no tracking, no ads.</li>
 </ul>
@@ -42,7 +45,18 @@ We only handle what is needed to sell and activate a license.</p>
     a random-looking ID of your Windows installation (a one-way hash, not your name or hardware serial) and
     your PC's name, so you can see and free your activated PCs. This is used only to limit each key to its
     number of PCs.</li>
+  <li><b>Anonymous usage stats</b> (from version 2.2.0) – once a day the app tells blitzget.com that a copy is in
+    use: a random install ID made on your PC (not linked to you, your PC or your license key), the app version,
+    whether it is on trial or licensed, trial days left and the Windows language. Our server adds the country
+    (from the connection, the IP address is not stored). You can switch this off in <i>Options</i>.</li>
   <li>The app does not send your downloads, links, files or browsing history anywhere.</li>
+</ul>
+
+<h2>Website visits</h2>
+<ul>
+  <li>blitzget.com uses no cookies and no analytics companies. To count visits, we store per page view: the page,
+    the country, the website you came from and the device type (for example “desktop · Windows”). We do not store
+    IP addresses. Clicks on Download and Buy are counted the same way.</li>
 </ul>
 
 <h2>Buying a license on blitzget.com</h2>
