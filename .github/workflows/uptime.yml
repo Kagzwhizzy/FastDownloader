@@ -1,0 +1,29 @@
+name: uptime
+# Hourly check of both websites. If a page is down or broken, this run fails and GitHub e-mails the repo owner.
+on:
+  schedule: [{cron: "17 * * * *"}]
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check pages
+        run: |
+          fail=0
+          check() {  # url  text-that-must-appear
+            for i in 1 2 3; do
+              body=$(curl -sL --max-time 25 -A "Mozilla/5.0 uptime-check" -w '\n%{http_code}' "$1") && code=$(echo "$body" | tail -n1)
+              if [ "$code" = "200" ] && echo "$body" | grep -qi "$2"; then echo "OK   $1"; return 0; fi
+              sleep 20
+            done
+            echo "::error::DOWN $1 (HTTP $code, or '$2' missing)"; fail=1
+          }
+          check https://visasponsorsearch.com/ "Visa Sponsor"
+          check https://visasponsorsearch.com/jobs "LMIA"
+          check https://visasponsorsearch.com/api/geo '"cc"'
+          check https://blitzget.com/ "BlitzGet"
+          check https://blitzget.com/faq "BlitzGet"
+          check https://blitzget.com/api/health "ok"
+          exit $fail
