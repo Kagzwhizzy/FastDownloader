@@ -6,6 +6,30 @@
 <title>BlitzGet – fast download manager for Windows (files, YouTube, torrents)</title>
 <meta name="description" content="Download files up to 8x faster, save YouTube and 1800+ video sites in 4K/1080p/MP3, torrents, site grabber, scheduler and converter. 30-day free trial. Lifetime license $11.63 / KSh 1,500. Pay by card or M-Pesa.">
 <link rel="icon" href="img/icon.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<meta name="theme-color" content="#312e81">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BlitzGet">
+<meta property="og:url" content="https://blitzget.com/">
+<meta property="og:title" content="BlitzGet – fast download manager for Windows">
+<meta property="og:description" content="Up to 8x faster downloads, YouTube and 1,800+ video sites in 4K/1080p/MP3, torrents, site grabber, scheduler and converter. 30-day free trial.">
+<meta property="og:image" content="https://blitzget.com/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"BlitzGet","url":"https://blitzget.com/","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"2.2.0","downloadUrl":"https://blitzget.com/download","image":"https://blitzget.com/img/icon.png","screenshot":"https://blitzget.com/img/main.png","description":"Download manager for Windows: multi-connection downloads up to 8x faster, pause and resume, YouTube and 1,800+ video sites, HLS video finder, torrents and magnet links, site grabber, scheduler, converter and subtitles.","featureList":"Multi-part accelerated downloads, Pause and resume, YouTube playlists and channels in 4K/1080p/MP3, Browser button for hidden HLS/DASH videos, Torrents and magnet links, Site grabber, Queues and scheduler, Video converter, Subtitles, Phone remote, Checksum check","offers":[{"@type":"Offer","name":"Lifetime, 1 PC","price":"1500","priceCurrency":"KES","url":"https://blitzget.com/#buy"},{"@type":"Offer","name":"1 year, 1 PC","price":"700","priceCurrency":"KES","url":"https://blitzget.com/#buy"},{"@type":"Offer","name":"Lifetime, 3 PCs","price":"2400","priceCurrency":"KES","url":"https://blitzget.com/#buy"}]},
+{"@type":"Organization","name":"BlitzGet","url":"https://blitzget.com/","logo":"https://blitzget.com/img/icon.png","email":"hello@blitzget.com"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is the BlitzGet trial limited?","acceptedAnswer":{"@type":"Answer","text":"No. Every feature works for 30 days, with no account needed."}},
+{"@type":"Question","name":"Does BlitzGet work on Mac or Linux?","acceptedAnswer":{"@type":"Answer","text":"Not yet. BlitzGet runs on Windows 10 and Windows 11. The browser button works in Chrome, Edge, Brave, Opera and Firefox on Windows."}},
+{"@type":"Question","name":"Can BlitzGet download YouTube playlists and whole channels?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paste a playlist or channel link and choose 4K, 1080p, 720p or MP3. Subtitles can be saved, embedded or burned in."}},
+{"@type":"Question","name":"Does BlitzGet download torrents?","acceptedAnswer":{"@type":"Answer","text":"Yes. Magnet links and .torrent files open in the same app, no separate torrent program needed."}},
+{"@type":"Question","name":"Is there a subscription?","acceptedAnswer":{"@type":"Answer","text":"No forced subscription. Buy a lifetime license once (1 PC or 3 PCs) and get all future updates, or a cheaper 1-year license."}},
+{"@type":"Question","name":"Can it download Netflix, Disney+ or Prime Video?","acceptedAnswer":{"@type":"Answer","text":"No. Those services are copy-protected (DRM) and downloading them is not allowed."}}
+]}]}
+</script>
 <link rel="canonical" href="https://blitzget.com/">
 <script>if (location.hostname.endsWith("github.io")) location.replace("https://blitzget.com/" + location.search + location.hash);</script>
 <style>
@@ -84,7 +108,7 @@ footer { padding: 50px 0 40px; color: var(--muted); font-size: 14px; text-align:
     <h1>Download everything.<br>Faster.</h1>
     <p>Files up to 8× faster with smart multi-connection downloads. YouTube and 1,800+ video sites in 4K, 1080p or MP3. Torrents, whole websites, playlists – one app.</p>
     <a class="btn main" href="/download">⬇ Download free trial</a>
-    <a class="btn light" href="#buy">Buy – $11.63 lifetime</a>
+    <a class="btn light" href="#buy" id="hero-buy">Buy – $11.63 lifetime</a>
     <div class="small">Windows 10 / 11 · 30 days free, all features · No account needed</div>
     <div class="small" style="margin-top:6px">New in <b>version 2.2.0</b>: the browser button now catches movies and videos on embedded players (hidden HLS streams), even when the site hides the video behind fake images. <a href="/download/portable" style="color:#e0e7ff">Portable zip</a> · <a href="/BlitzGet-User-Guide.pdf" target="_blank" rel="noopener" style="color:#e0e7ff">User guide (PDF)</a></div>
   </div>
@@ -123,8 +147,8 @@ footer { padding: 50px 0 40px; color: var(--muted); font-size: 14px; text-align:
     <tr><td>Converter (MP4 / MP3 / phone)</td><td class="y">✓</td><td class="n">✗</td></tr>
     <tr><td>Subtitles: embed, burn in, auto-translate</td><td class="y">✓</td><td class="n">✗</td></tr>
     <tr><td>Phone remote, checksum check, auto-extract</td><td class="y">✓</td><td class="n">✗</td></tr>
-    <tr><td>Lifetime license, 1 PC</td><td><b>$11.63</b> / KSh 1,500</td><td>about $25</td></tr>
-    <tr><td>Lifetime license, 3 PCs</td><td><b>$18.60</b> / KSh 2,400</td><td>about $50–75</td></tr>
+    <tr><td>Lifetime license, 1 PC</td><td id="cmp-life"><b>$11.63</b> / KSh 1,500</td><td>about $25</td></tr>
+    <tr><td>Lifetime license, 3 PCs</td><td id="cmp-family"><b>$18.60</b> / KSh 2,400</td><td>about $50–75</td></tr>
   </table>
 </section>
 
@@ -184,12 +208,16 @@ footer { padding: 50px 0 40px; color: var(--muted); font-size: 14px; text-align:
 <section class="wrap">
   <h2>Questions</h2>
   <p><b>Is the trial limited?</b> No – every feature works for 30 days.</p>
+  <p><b>Is there a subscription?</b> No forced subscription. Pay once for a lifetime license with all future updates – no nag screens, no ads, no daily download limits. A cheaper 1-year license is there if you prefer.</p>
+  <p><b>Does it work on Mac or Linux?</b> Not yet – BlitzGet is made for Windows 10 and 11.</p>
+  <p><b>Which video sites work?</b> YouTube (videos, playlists, whole channels, Shorts), TikTok, Facebook, Instagram, X, Vimeo, Dailymotion, SoundCloud and 1,800+ more. The browser button also finds hidden streams (HLS / DASH) on other sites. See the <a href="/youtube-playlist-downloader">YouTube playlist guide</a> and the <a href="/video-downloader-for-windows">video downloader page</a>.</p>
+  <p><b>Why is it faster?</b> It downloads each file in up to 32 parts at once and keeps every connection busy until the end. More in <a href="/fast-download-manager">how the download accelerator works</a>.</p>
   <p><b>Can it download Netflix / Disney+ / Prime?</b> No. Those are copy-protected (DRM) and downloading them is not allowed.</p>
   <p><b>Windows says “unknown publisher”.</b> Click <i>More info → Run anyway</i>. BlitzGet is safe; signed builds are coming.</p>
   <p><b>Lost my key?</b> Enter your order number (starts with BG) in “Lost your key?” above, or email <a href="mailto:hello@blitzget.com">hello@blitzget.com</a> with your payment email and we'll send it again.</p>
 </section>
 
-<footer>© 2026 BlitzGet · <a href="/download">Download v2.2.0</a> · <a href="/BlitzGet-User-Guide.pdf" target="_blank" rel="noopener">User guide (PDF)</a> · <a href="mailto:hello@blitzget.com">hello@blitzget.com</a> · <a href="/privacy">Privacy</a></footer>
+<footer>© 2026 BlitzGet · <a href="/download">Download v2.2.0</a> · <a href="/BlitzGet-User-Guide.pdf" target="_blank" rel="noopener">User guide (PDF)</a> · <a href="mailto:hello@blitzget.com">hello@blitzget.com</a> · <a href="/privacy">Privacy</a><br><a href="/fast-download-manager">Download accelerator</a> · <a href="/video-downloader-for-windows">Video downloader for Windows</a> · <a href="/youtube-playlist-downloader">YouTube playlist downloader</a> · <a href="/torrent-downloader-for-windows">Torrent downloader</a></footer>
 <script>
 const SHOP = location.hostname.endsWith("blitzget.com") ? "" : "https://fastdownloader-shop.isa-ponsor-earch.workers.dev";
 const $ = id => document.getElementById(id);
@@ -211,7 +239,7 @@ async function post(path, body) {
 }
 // ---- M-Pesa (Paystack): button per plan -> email -> Paystack M-Pesa page -> back here with ?ps=BG... ----
 // prices are set in KES (Paystack charges KES); show US$ first for international visitors
-const KES_PER_USD = 129;
+let KES_PER_USD = 129;   // replaced by the rate set in the admin (/api/prices _rate)
 const usd = kes => "$" + (kes / KES_PER_USD).toFixed(2);
 const kshs = kes => "KSh " + kes.toLocaleString("en-US");
 const both = kes => usd(kes) + " / " + kshs(kes);
@@ -262,6 +290,9 @@ if (backRef) {
   })();
 }
 fetch(SHOP + "/api/prices").then(r => r.json()).then(P => {
+  if (+P._rate > 0) KES_PER_USD = +P._rate;
+  if (P.life) { $("hero-buy").textContent = "Buy – " + usd(P.life.kes) + " lifetime"; $("cmp-life").innerHTML = "<b>" + usd(P.life.kes) + "</b> / " + kshs(P.life.kes); }
+  if (P.family) $("cmp-family").innerHTML = "<b>" + usd(P.family.kes) + "</b> / " + kshs(P.family.kes);
   const per = { year: "/ year", life: "once", family: "once" };
   if (!P._mpesa) showErr("Payments are briefly unavailable – please try again in a few minutes.");
   for (const k in P) {
