@@ -1,0 +1,21 @@
+# BlitzGet
+
+> Fast download manager for Windows 10/11: multi-part accelerated downloads (up to 32 parts), pause/resume, YouTube and 1,800+ video sites (playlists, channels, 4K, MP3), hidden HLS/DASH stream finder, torrents and magnets, site grabber, scheduler, converter, subtitles, phone remote. 30-day free trial; then $5.43/year or $11.63 lifetime (1 PC), $18.60 lifetime (3 PCs). Pay by card from any country or M-Pesa.
+
+## Pages
+- [Download accelerator](https://blitzget.com/fast-download-manager)
+- [Video downloader](https://blitzget.com/video-downloader-for-windows)
+- [YouTube playlist downloader](https://blitzget.com/youtube-playlist-downloader)
+- [Torrent downloader](https://blitzget.com/torrent-downloader-for-windows)
+- [Facebook videos](https://blitzget.com/download-facebook-videos-on-pc)
+- [Instagram reels](https://blitzget.com/download-instagram-reels-on-pc)
+- [TikTok videos](https://blitzget.com/download-tiktok-videos-on-pc)
+- [Save streaming (m3u8) videos](https://blitzget.com/download-m3u8-hls-video)
+- [Resume a failed download](https://blitzget.com/resume-failed-download)
+- [Best download managers 2026](https://blitzget.com/best-free-download-manager-windows)
+- [BlitzGet vs Free Download Manager](https://blitzget.com/blitzget-vs-free-download-manager)
+- [BlitzGet vs JDownloader](https://blitzget.com/blitzget-vs-jdownloader)
+- [FAQ](https://blitzget.com/faq)
+- [What's new](https://blitzget.com/changelog)
+- [Privacy](https://blitzget.com/privacy)
+- [Download](https://blitzget.com/download)
