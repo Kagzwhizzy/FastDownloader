@@ -1,6 +1,6 @@
 # BlitzGet
 
-> Fast download manager for Windows 10/11: multi-part accelerated downloads (up to 32 parts), pause/resume, YouTube and 1,800+ video sites (playlists, channels, 4K, MP3), hidden HLS/DASH stream finder, torrents and magnets, site grabber, scheduler, converter, subtitles, phone remote. 30-day free trial; then $5.43/year or $11.63 lifetime (1 PC), $18.60 lifetime (3 PCs). Pay by card from any country or M-Pesa.
+> Fast download manager for Windows 10/11: multi-part accelerated downloads (up to 32 parts), pause/resume, YouTube and 1,800+ video sites (playlists, channels, 4K, MP3), hidden HLS/DASH stream finder, torrents and magnets, site grabber, scheduler, converter, subtitles, phone remote. 30-day free trial; then KSh 700/year or KSh 1,500 lifetime (1 PC), KSh 2,400 lifetime (3 PCs) – about US$5.40, $11.60 and $18.60. Pay by card from any country or M-Pesa.
 
 ## Pages
 - [Download accelerator](https://blitzget.com/fast-download-manager)
