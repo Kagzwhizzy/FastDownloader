@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BlitzGet – fast download manager for Windows (files, YouTube, torrents)</title>
-<meta name="description" content="Download files up to 8x faster, save YouTube and 1800+ video sites in 4K/1080p/MP3, torrents, site grabber, scheduler and converter. 30-day free trial. Lifetime license KSh 1,500 (about $12). Pay with M-Pesa or card.">
+<meta name="description" content="Download files up to 8x faster, save YouTube and 1800+ video sites in 4K/1080p/MP3, torrents, site grabber, scheduler and converter. 30-day free trial. Lifetime license $11.63 / KSh 1,500. Pay by card or M-Pesa.">
 <link rel="icon" href="img/icon.png">
 <link rel="canonical" href="https://blitzget.com/">
 <script>if (location.hostname.endsWith("github.io")) location.replace("https://blitzget.com/" + location.search + location.hash);</script>
@@ -84,7 +84,7 @@ footer { padding: 50px 0 40px; color: var(--muted); font-size: 14px; text-align:
     <h1>Download everything.<br>Faster.</h1>
     <p>Files up to 8× faster with smart multi-connection downloads. YouTube and 1,800+ video sites in 4K, 1080p or MP3. Torrents, whole websites, playlists – one app.</p>
     <a class="btn main" href="/download">⬇ Download free trial</a>
-    <a class="btn light" href="#buy">Buy – KSh 1,500 lifetime</a>
+    <a class="btn light" href="#buy">Buy – $11.63 lifetime</a>
     <div class="small">Windows 10 / 11 · 30 days free, all features · No account needed</div>
     <div class="small" style="margin-top:6px">New in <b>version 2.2.0</b>: the browser button now catches movies and videos on embedded players (hidden HLS streams), even when the site hides the video behind fake images. <a href="/download/portable" style="color:#e0e7ff">Portable zip</a> · <a href="/BlitzGet-User-Guide.pdf" target="_blank" rel="noopener" style="color:#e0e7ff">User guide (PDF)</a></div>
   </div>
@@ -123,8 +123,8 @@ footer { padding: 50px 0 40px; color: var(--muted); font-size: 14px; text-align:
     <tr><td>Converter (MP4 / MP3 / phone)</td><td class="y">✓</td><td class="n">✗</td></tr>
     <tr><td>Subtitles: embed, burn in, auto-translate</td><td class="y">✓</td><td class="n">✗</td></tr>
     <tr><td>Phone remote, checksum check, auto-extract</td><td class="y">✓</td><td class="n">✗</td></tr>
-    <tr><td>Lifetime license, 1 PC</td><td><b>KSh 1,500</b> (about $12)</td><td>about $25</td></tr>
-    <tr><td>Lifetime license, 3 PCs</td><td><b>KSh 2,400</b> (about $19)</td><td>about $50–75</td></tr>
+    <tr><td>Lifetime license, 1 PC</td><td><b>$11.63</b> / KSh 1,500</td><td>about $25</td></tr>
+    <tr><td>Lifetime license, 3 PCs</td><td><b>$18.60</b> / KSh 2,400</td><td>about $50–75</td></tr>
   </table>
 </section>
 
@@ -135,19 +135,19 @@ footer { padding: 50px 0 40px; color: var(--muted); font-size: 14px; text-align:
   <div class="prices">
     <div class="price">
       <b>1 year</b>
-      <div class="amount" id="amt-year">KSh 700 <span>/ year</span></div>
+      <div class="amount" id="amt-year">$5.43 <span>/ year</span><small class="usd">KSh 700</small></div>
       <ul><li>All features</li><li>All updates for 12 months</li><li>1 PC</li></ul>
       <div class="ppbox" id="pp-year"></div>
     </div>
     <div class="price best">
       <b>Lifetime</b>
-      <div class="amount" id="amt-life">KSh 1,500 <span>once</span></div>
+      <div class="amount" id="amt-life">$11.63 <span>once</span><small class="usd">KSh 1,500</small></div>
       <ul><li>All features</li><li>All future updates, forever</li><li>1 PC</li></ul>
       <div class="ppbox" id="pp-life"></div>
     </div>
     <div class="price">
       <b>Lifetime – 3 PCs</b>
-      <div class="amount" id="amt-family">KSh 2,400 <span>once</span></div>
+      <div class="amount" id="amt-family">$18.60 <span>once</span><small class="usd">KSh 2,400</small></div>
       <ul><li>All features</li><li>All future updates, forever</li><li>Up to 3 PCs – home, laptop, family</li></ul>
       <div class="ppbox" id="pp-family"></div>
     </div>
@@ -165,8 +165,9 @@ footer { padding: 50px 0 40px; color: var(--muted); font-size: 14px; text-align:
     <b>Lost your key?</b> Enter your order number from your receipt (starts with BG):
     <div class="row"><input id="lostid" placeholder="e.g. 8AB12345CD678901E or BG…"><button id="lostbtn">Get my key</button></div>
   </div>
-  <p class="sub" style="margin-top:20px">Pay with M-Pesa or any Visa / Mastercard (from any country) and your <b>license key appears on this page at once</b>.
-    In BlitzGet click <b>Help → Register</b>, paste the key – done.</p>
+  <p class="sub" style="margin-top:20px">Pay with any Visa / Mastercard (from any country) or M-Pesa and your <b>license key appears on this page at once</b>.
+    In BlitzGet click <b>Help → Register / Buy</b>, paste the key – done.<br>
+    <span style="font-size:.9em">US$ prices are approximate: payments are processed in Kenyan shillings (KSh), and your bank converts at its own rate.</span></p>
 </section>
 
 <section id="extension" class="wrap">
@@ -209,12 +210,16 @@ async function post(path, body) {
   return j;
 }
 // ---- M-Pesa (Paystack): button per plan -> email -> Paystack M-Pesa page -> back here with ?ps=BG... ----
+// prices are set in KES (Paystack charges KES); show US$ first for international visitors
+const KES_PER_USD = 129;
+const usd = kes => "$" + (kes / KES_PER_USD).toFixed(2);
+const kshs = kes => "KSh " + kes.toLocaleString("en-US");
+const both = kes => usd(kes) + " / " + kshs(kes);
 function mpesaBox(plan, kes) {
   const box = document.createElement("div");
   box.className = "mpesa";
-  const ksh = "KSh " + kes.toLocaleString();
-  box.innerHTML = '<button class="mpbtn" data-m="mpesa">Pay with <b>M-Pesa</b> · ' + ksh + '</button>' +
-    '<button class="mpbtn card" data-m="card">Pay by <b>card</b> · ' + ksh + '</button>' +
+  box.innerHTML = '<button class="mpbtn card" data-m="card">Pay by <b>card</b> · ' + both(kes) + '</button>' +
+    '<button class="mpbtn" data-m="mpesa">Pay with <b>M-Pesa</b> · ' + kshs(kes) + '</button>' +
     '<div class="mpform" hidden><input type="email" placeholder="Your email (key + receipt)" autocomplete="email">' +
     '<button class="mpgo">Continue</button></div>';
   $("pp-" + plan).insertAdjacentElement("beforebegin", box);
@@ -263,16 +268,15 @@ fetch(SHOP + "/api/prices").then(r => r.json()).then(P => {
     const el = $("amt-" + k); if (!el) continue;
     const p = P[k];
     if (P._mpesa && p.kes) mpesaBox(k, p.kes);
-    // Paystack charges Kenya shillings; card buyers abroad see the rough US$ amount too
-    el.innerHTML = "KSh " + p.kes.toLocaleString() + " <span>" + per[k] + "</span>" +
-                   "<small class=\"usd\">about $" + (p.kes / 129).toFixed(2) + "</small>";
+    // US$ first (international visitors), KSh second (what Paystack actually charges)
+    el.innerHTML = usd(p.kes) + " <span>" + per[k] + "</span>" + "<small class=\"usd\">" + kshs(p.kes) + "</small>";
     if (p.promo_until) {
       const d = new Date(p.promo_until + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "long" });
-      const was = p.regular_kes && p.regular_kes > p.kes ? " <s>KSh " + p.regular_kes.toLocaleString() + "</s>" : "";
+      const was = p.regular_kes && p.regular_kes > p.kes ? " <s>" + usd(p.regular_kes) + "</s>" : "";
       el.insertAdjacentHTML("afterend", "<span class=\"promo\">Offer" + was + " – until " + d + "</span>");
       const names = { year: "1-year license", life: "Lifetime license", family: "3-PC lifetime license" };
-      $("promobar").textContent = "🚀 Offer: " + names[k] + " KSh " + p.kes.toLocaleString() +
-        (p.regular_kes > p.kes ? " instead of KSh " + p.regular_kes.toLocaleString() : "") + " – until " + d + " only!";
+      $("promobar").textContent = "🚀 Offer: " + names[k] + " " + both(p.kes) +
+        (p.regular_kes > p.kes ? " instead of " + both(p.regular_kes) : "") + " – until " + d + " only!";
       $("promobar").hidden = false;
     }
   }
