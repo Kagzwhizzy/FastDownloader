@@ -45,6 +45,7 @@ We only handle what is needed to sell and activate a license.</p>
     a random-looking ID of your Windows installation (a one-way hash, not your name or hardware serial) and
     your PC's name, so you can see and free your activated PCs. This is used only to limit each key to its
     number of PCs.</li>
+  <li><b>Video engine updates</b> (from version 2.3.0) – about once a day the app asks blitzget.com for the newest video engine. It sends the app version, this PC's activation id (a hash, the same one used for license activation) and, if you registered, your license key, so the server can check the copy is registered or in its trial. The engine files are downloaded from the Python Package Index (files.pythonhosted.org).</li>
   <li><b>Anonymous usage stats</b> (from version 2.2.0) – once a day the app tells blitzget.com that a copy is in
     use: a random install ID made on your PC (not linked to you, your PC or your license key), the app version,
     whether it is on trial or licensed, trial days left and the Windows language. Our server adds the country
